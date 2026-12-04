@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Pregunta Muy Especial Para Ti</title>
+    <!-- Carga de Tailwind CSS para el diseño responsivo y utilidades -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de fuentes elegantes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crema: '#FDF8F5',
+                        cremaOscuro: '#F4EBE4',
+                        pergamino: '#FAF3EB',
+                        borgoña: '#6B1D2F',
+                        borgoñaClaro: '#8E2A40',
+                        dorado: '#C59B5F',
+                        doradoClaro: '#E5C697',
+                        rosaEmpolvado: '#E8C5C8',
+                        verdeSalvia: '#6E7F6B',
+                        textoOscuro: '#2D1A1E'
+                    },
+                    fontFamily: {
+                        serifTitulo: ['"Playfair Display"', 'serif'],
+                        serifPoema: ['"Cormorant Garamond"', 'serif'],
+                        serifCuerpo: ['"Lora"', 'serif'],
+                        cursiva: ['"Great Vibes"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para animaciones sutiles, marco floral y atmósferas */
+        body {
+            background-color: #FDF8F5;
+            background-image: 
+                radial-gradient(circle at 12% 15%, rgba(232, 197, 200, 0.42) 0%, transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(197, 155, 95, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(250, 243, 235, 0.9) 0%, transparent 100%);
+            overflow-x: hidden;
+        }
+
+        /* Animación de pétalos cayendo suavemente en el fondo */
+        @keyframes fallingPetal {
+            0% {
+                transform: translateY(-10vh) translateX(0px) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            50% {
+                transform: translateY(45vh) translateX(25px) rotate(180deg) scale(1);
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(108vh) translateX(-15px) rotate(360deg) scale(0.85);
+                opacity: 0;
+            }
+        }
+
+        .petal-particle {
+            position: fixed;
+            top: -5vh;
+            pointer-events: none;
+            z-index: 1;
+            animation: fallingPetal linear infinite;
+        }
+
+        /* Animación de entrada suave para la tarjeta */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-entrance {
+            animation: fadeInScale 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Latido suave y brillo para el botón Sí */
+        @keyframes gentlePulse {
+            0%, 100% {
+                box-shadow: 0 10px 28px -5px rgba(107, 29, 47, 0.4), 0 0 0 0 rgba(197, 155, 95, 0.5);
+            }
+            50% {
+                box-shadow: 0 16px 35px -5px rgba(107, 29, 47, 0.55), 0 0 0 10px rgba(197, 155, 95, 0);
+            }
+        }
+
+        .btn-yes-pulse {
+            animation: gentlePulse 2.4s infinite;
+        }
+
+        /* Transiciones fluidas para los botones dinámicos */
+        #btnYes, #btnNo {
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Lienzo de confeti/corazones en celebración */
+        #celebrationCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Textura sutil de papel fino en la carta */
+        .paper-texture {
+            background-color: rgba(255, 252, 249, 0.94);
+            background-image: linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(250, 243, 235, 0.85));
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8 md:p-12 text-textoOscuro font-serifCuerpo relative selection:bg-rosaEmpolvado selection:text-borgoña">
+
+    <!-- MARCO FLORAL BOTÁNICO EN LAS 4 ESQUINAS DE LA PANTALLA (SVG detallados) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <!-- Borde interior dorado sutil de página -->
+        <div class="absolute inset-2 sm:inset-4 border border-dorado/30 rounded-2xl"></div>
+
+        <!-- Esquina Superior Izquierda: Ramo de rosas, hojas y enredadera dorada -->
+        <svg class="absolute top-0 left-0 w-40 h-40 sm:w-64 sm:h-64 md:w-80 md:h-80 opacity-90" viewBox="0 0 300 300" fill="none">
+            <!-- Enredaderas doradas -->
+            <path d="M10 260 C 20 160, 60 80, 180 25 C 220 10, 260 12, 290 15" stroke="#C59B5F" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <path d="M15 210 C 45 140, 95 75, 220 35" stroke="#6E7F6B" stroke-width="1.8" opacity="0.7"/>
+            <path d="M35 280 C 30 190, 75 110, 150 55" stroke="#C59B5F" stroke-width="1.2" opacity="0.8"/>
+            <!-- Hojas botánicas verde salvia y dorado -->
+            <path d="M75 115 C 50 95, 45 70, 70 65 C 85 80, 85 100, 75 115 Z" fill="#6E7F6B" opacity="0.65"/>
+            <path d="M115 75 C 100 45, 115 25, 138 35 C 142 55, 130 68, 115 75 Z" fill="#7D8E7A" opacity="0.7"/>
+            <path d="M48 165 C 22 155, 15 132, 35 122 C 52 132, 55 150, 48 165 Z" fill="#6E7F6B" opacity="0.6"/>
+            <path d="M165 45 C 160 20, 182 10, 198 24 C 192 40, 178 46, 165 45 Z" fill="#C59B5F" opacity="0.45"/>
+            <path d="M95 140 C 115 145, 130 130, 122 112 C 105 115, 95 128, 95 140 Z" fill="#899B86" opacity="0.55"/>
+            <!-- Rosa principal esquina -->
+            <g transform="translate(72, 72)">
+                <circle cx="0" cy="0" r="34" fill="#E8C5C8" opacity="0.85"/>
+                <path d="M-24 -8 C-30 -25, -5 -35, 12 -24 C28 -14, 28 12, 12 24 C-6 34, -28 20, -24 -8 Z" fill="#D48C94" opacity="0.8"/>
+                <path d="M-16 -4 C-18 -18, 0 -24, 10 -15 C20 -6, 16 12, 4 17 C-10 21, -20 8, -16 -4 Z" fill="#8E2A40" opacity="0.85"/>
+                <path d="M-8 -2 C-8 -10, 4 -12, 8 -5 C12 2, 6 10, -2 9 C-8 8, -10 2, -8 -2 Z" fill="#6B1D2F"/>
+                <circle cx="0" cy="0" r="3" fill="#E5C697"/>
+            </g>
+            <!-- Rosa secundaria -->
+            <g transform="translate(142, 42) scale(0.68)">
+                <circle cx="0" cy="0" r="28" fill="#E8C5C8" opacity="0.9"/>
+                <path d="M-18 -6 C-22 -20, -2 -26, 10 -16 C20 -8, 18 10, 6 18 C-8 24, -22 12, -18 -6 Z" fill="#B55D6B"/>
+                <path d="M-8 -3 C-8 -10, 4 -12, 8 -4 C10 3, 4 9, -3 8 C-8 7, -10 1, -8 -3 Z" fill="#6B1D2F"/>
+            </g>
+            <!-- Capullo inferior -->
+            <g transform="translate(42, 145) scale(0.62)">
+                <circle cx="0" cy="0" r="26" fill="#E8C5C8" opacity="0.9"/>
+                <path d="M-16 -5 C-20 -18, -2 -24, 9 -14 C18 -6, 16 10, 5 16 C-8 22, -20 10, -16 -5 Z" fill="#9E3B50"/>
+                <circle cx="0" cy="0" r="6" fill="#6B1D2F"/>
+            </g>
+            <!-- Pequeños botones dorados y bayas -->
+            <circle cx="205" cy="28" r="4" fill="#C59B5F" opacity="0.8"/>
+            <circle cx="222" cy="22" r="3" fill="#8E2A40" opacity="0.7"/>
+            <circle cx="28" cy="195" r="4" fill="#C59B5F" opacity="0.8"/>
+            <circle cx="22" cy="212" r="3" fill="#8E2A40" opacity="0.7"/>
+        </svg>
+
+        <!-- Esquina Superior Derecha (espejo horizontal) -->
+        <svg class="absolute top-0 right-0 w-40 h-40 sm:w-64 sm:h-64 md:w-80 md:h-80 opacity-90 transform -scale-x-100" viewBox="0 0 300 300" fill="none">
+            <path d="M10 260 C 20 160, 60 80, 180 25 C 220 10, 260 12, 290 15" stroke="#C59B5F" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <path d="M15 210 C 45 140, 95 75, 220 35" stroke="#6E7F6B" stroke-width="1.8" opacity="0.7"/>
+            <path d="M75 115 C 50 95, 45 70, 70 65 C 85 80, 85 100, 75 115 Z" fill="#6E7F6B" opacity="0.65"/>
+            <path d="M115 75 C 100 45, 115 25, 138 35 C 142 55, 130 68, 115 75 Z" fill="#7D8E7A" opacity="0.7"/>
+            <path d="M48 165 C 22 155, 15 132, 35 122 C 52 132, 55 150, 48 165 Z" fill="#6E7F6B" opacity="0.6"/>
+            <g transform="translate(72, 72)">
+                <circle cx="0" cy="0" r="34" fill="#E8C5C8" opacity="0.85"/>
+                <path d="M-24 -8 C-30 -25, -5 -35, 12 -24 C28 -14, 28 12, 12 24 C-6 34, -28 20, -24 -8 Z" fill="#D48C94" opacity="0.8"/>
+                <path d="M-16 -4 C-18 -18, 0 -24, 10 -15 C20 -6, 16 12, 4 17 C-10 21, -20 8, -16 -4 Z" fill="#8E2A40" opacity="0.85"/>
+                <path d="M-8 -2 C-8 -10, 4 -12, 8 -5 C12 2, 6 10, -2 9 C-8 8, -10 2, -8 -2 Z" fill="#6B1D2F"/>
+                <circle cx="0" cy="0" r="3" fill="#E5C697"/>
+            </g>
+            <g transform="translate(142, 42) scale(0.68)">
+                <circle cx="0" cy="0" r="28" fill="#E8C5C8" opacity="0.9"/>
+                <path d="M-18 -6 C-22 -20, -2 -26, 10 -16 C20 -8, 18 10, 6 18 C-8 24, -22 12, -18 -6 Z" fill="#B55D6B"/>
+                <circle cx="0" cy="0" r="6" fill="#6B1D2F"/>
+            </g>
+            <g transform="translate(42, 145) scale(0.62)">
+                <circle cx="0" cy="0" r="26" fill="#E8C5C8" opacity="0.9"/>
+                <path d="M-16 -5 C-20 -18, -2 -24, 9 -14 C18 -6, 16 10, 5 16 C-8 22, -20 10, -16 -5 Z" fill="#9E3B50"/>
+                <circle cx="0" cy="0" r="6" fill="#6B1D2F"/>
+            </g>
+            <circle cx="205" cy="28" r="4" fill="#C59B5F" opacity="0.8"/>
+            <circle cx="28" cy="195" r="4" fill="#C59B5F" opacity="0.8"/>
+        </svg>
+
+        <!-- Esquina Inferior Izquierda (espejo vertical) -->
+        <svg class="absolute bottom-0 left-0 w-40 h-40 sm:w-64 sm:h-64 md:w-80 md:h-80 opacity-90 transform -scale-y-100" viewBox="0 0 300 300" fill="none">
+            <path d="M10 260 C 20 160, 60 80, 180 25 C 220 10, 260 12, 290 15" stroke="#C59B5F" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <path d="M15 210 C 45 140, 95 75, 220 35" stroke="#6E7F6B" stroke-width="1.8" opacity="0.7"/>
+            <path d="M75 115 C 50 95, 45 70, 70 65 C 85 80, 85 100, 75 115 Z" fill="#6E7F6B" opacity="0.65"/>
+            <path d="M115 75 C 100 45, 115 25, 138 35 C 142 55, 130 68, 115 75 Z" fill="#7D8E7A" opacity="0.7"/>
+            <path d="M48 165 C 22 155, 15 132, 35 122 C 52 132, 55 150, 48 165 Z" fill="#6E7F6B" opacity="0.6"/>
+            <g transform="translate(72, 72)">
+                <circle cx="0" cy="0" r="34" fill="#E8C5C8" opacity="0.85"/>
+                <path d="M-24 -8 C-30 -25, -5 -35, 12 -24 C28 -14, 28 12, 12 24 C-6 34, -28 20, -24 -8 Z" fill="#D48C94" opacity="0.8"/>
+                <path d="M-16 -4 C-18 -18, 0 -24, 10 -15 C20 -6, 16 12, 4 17 C-10 21, -20 8, -16 -4 Z" fill="#8E2A40" opacity="0.85"/>
+                <path d="M-8 -2 C-8 -10, 4 -12, 8 -5 C12 2, 6 10, -2 9 C-8 8, -10 2, -8 -2 Z" fill="#6B1D2F"/>
+                <circle cx="0" cy="0" r="3" fill="#E5C697"/>
+            </g>
+            <g transform="translate(142, 42) scale(0.68)">
+                <circle cx="0" cy="0" r="28" fill="#E8C5C8" opacity="0.9"/>
+                <path d="M-18 -6 C-22 -20, -2 -26, 10 -16 C20 -8, 18 10, 6 18 C-8 24, -22 12, -18 -6 Z" fill="#B55D6B"/>
+                <circle cx="0" cy="0" r="6" fill="#6B1D2F"/>
+            </g>
+            <circle cx="205" cy="28" r="4" fill="#C59B5F" opacity="0.8"/>
+            <circle cx="28" cy="195" r="4" fill="#C59B5F" opacity="0.8"/>
+        </svg>
+
+        <!-- Esquina Inferior Derecha (espejo doble) -->
+        <svg class="absolute bottom-0 right-0 w-40 h-40 sm:w-64 sm:h-64 md:w-80 md:h-80 opacity-90 transform -scale-x-100 -scale-y-100" viewBox="0 0 300 300" fill="none">
+            <path d="M10 260 C 20 160, 60 80, 180 25 C 220 10, 260 12, 290 15" stroke="#C59B5F" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <path d="M15 210 C 45 140, 95 75, 220 35" stroke="#6E7F6B" stroke-width="1.8" opacity="0.7"/>
+            <path d="M75 115 C 50 95, 45 70, 70 65 C 85 80, 85 100, 75 115 Z" fill="#6E7F6B" opacity="0.65"/>
+            <path d="M115 75 C 100 45, 115 25, 138 35 C 142 55, 130 68, 115 75 Z" fill="#7D8E7A" opacity="0.7"/>
+            <path d="M48 165 C 22 155, 15 132, 35 122 C 52 132, 55 150, 48 165 Z" fill="#6E7F6B" opacity="0.6"/>
+            <g transform="translate(72, 72)">
+                <circle cx="0" cy="0" r="34" fill="#E8C5C8" opacity="0.85"/>
+                <path d="M-24 -8 C-30 -25, -5 -35, 12 -24 C28 -14, 28 12, 12 24 C-6 34, -28 20, -24 -8 Z" fill="#D48C94" opacity="0.8"/>
+                <path d="M-16 -4 C-18 -18, 0 -24, 10 -15 C20 -6, 16 12, 4 17 C-10 21, -20 8, -16 -4 Z" fill="#8E2A40" opacity="0.85"/>
+                <path d="M-8 -2 C-8 -10, 4 -12, 8 -5 C12 2, 6 10, -2 9 C-8 8, -10 2, -8 -2 Z" fill="#6B1D2F"/>
+                <circle cx="0" cy="0" r="3" fill="#E5C697"/>
+            </g>
+            <g transform="translate(142, 42) scale(0.68)">
+                <circle cx="0" cy="0" r="28" fill="#E8C5C8" opacity="0.9"/>
+                <path d="M-18 -6 C-22 -20, -2 -26, 10 -16 C20 -8, 18 10, 6 18 C-8 24, -22 12, -18 -6 Z" fill="#B55D6B"/>
+                <circle cx="0" cy="0" r="6" fill="#6B1D2F"/>
+            </g>
+            <circle cx="205" cy="28" r="4" fill="#C59B5F" opacity="0.8"/>
+            <circle cx="28" cy="195" r="4" fill="#C59B5F" opacity="0.8"/>
+        </svg>
+    </div>
+
+    <!-- Contenedor de pétalos y partículas ambientales cayendo en el fondo -->
+    <div id="ambientParticles" aria-hidden="true"></div>
+
+    <!-- Canvas para la celebración -->
+    <canvas id="celebrationCanvas"></canvas>
+
+    <!-- TARJETA PRINCIPAL DE LA PROPUESTA CON MARCO INTERIOR FLORAL -->
+    <main id="proposalCard" class="card-entrance relative z-10 w-full max-w-3xl paper-texture backdrop-blur-md rounded-[2rem] border-2 border-dorado/75 shadow-[0_25px_70px_-15px_rgba(107,29,47,0.2)] p-6 sm:p-11 md:p-16 text-center my-4">
+        
+        <!-- Marco interior doble estilo carta antigua -->
+        <div class="absolute inset-2.5 sm:inset-4 rounded-[1.5rem] border border-doradoClaro/70 pointer-events-none"></div>
+
+        <!-- Guirnalda floral superior centrada dentro de la carta -->
+        <div class="relative flex flex-col items-center justify-center mb-5">
+            <svg class="w-48 sm:w-64 h-12 text-dorado" viewBox="0 0 260 50" fill="none">
+                <!-- Ramas laterales -->
+                <path d="M10 35 Q 65 38, 110 25" stroke="#C59B5F" stroke-width="1.3"/>
+                <path d="M250 35 Q 195 38, 150 25" stroke="#C59B5F" stroke-width="1.3"/>
+                <!-- Hojitas -->
+                <path d="M55 34 C 48 24, 38 24, 36 31 C 43 35, 50 35, 55 34 Z" fill="#6E7F6B" opacity="0.7"/>
+                <path d="M85 30 C 80 20, 70 19, 67 26 C 74 31, 80 31, 85 30 Z" fill="#6E7F6B" opacity="0.7"/>
+                <path d="M205 34 C 212 24, 222 24, 224 31 C 217 35, 210 35, 205 34 Z" fill="#6E7F6B" opacity="0.7"/>
+                <path d="M175 30 C 180 20, 190 19, 193 26 C 186 31, 180 31, 175 30 Z" fill="#6E7F6B" opacity="0.7"/>
+                <!-- Flor central -->
+                <circle cx="130" cy="24" r="13" fill="#E8C5C8"/>
+                <circle cx="130" cy="24" r="8" fill="#8E2A40"/>
+                <circle cx="130" cy="24" r="3" fill="#E5C697"/>
+                <!-- Florecitas laterales -->
+                <circle cx="107" cy="25" r="6" fill="#E8C5C8"/>
+                <circle cx="107" cy="25" r="2.5" fill="#C59B5F"/>
+                <circle cx="153" cy="25" r="6" fill="#E8C5C8"/>
+                <circle cx="153" cy="25" r="2.5" fill="#C59B5F"/>
+            </svg>
+        </div>
+
+        <!-- Encabezado cálido -->
+        <p class="font-cursiva text-3xl sm:text-5xl text-dorado mb-2">Para la musa de mis días...</p>
+        
+        <h1 class="font-serifTitulo text-2xl sm:text-3xl md:text-4xl font-semibold text-borgoña tracking-tight leading-snug mb-8">
+            Tengo una carta y una pregunta que nacen de lo más profundo de mi alma
+        </h1>
+
+        <!-- Carta / Mensaje Romántico Extenso, Poético y Formal -->
+        <div class="space-y-5 text-base sm:text-lg md:text-[1.12rem] text-textoOscuro/90 leading-relaxed max-w-2xl mx-auto mb-8 text-justify sm:text-center font-serifCuerpo">
+            <p>
+                Hay encuentros en la vida que no se explican con simples coincidencias, sino con el lenguaje silencioso del destino. Desde el instante en que llegaste a mi mundo, cada hora ordinaria se transformó en poesía, y cada día gris encontró en tu mirada su propio amanecer.
+            </p>
+            <p>
+                Admiro la luz serena que irradias, la dulzura genuina de tu sonrisa, la nobleza de tu corazón y esa forma tan única que tienes de hacer que todo a tu alrededor cobre sentido. Contigo he descubierto que la verdadera paz no es un lugar, sino el instante exacto en el que estoy a tu lado escuchando tu voz o perdiéndome en tu risa.
+            </p>
+            <p>
+                Eres esa calma que abraza mis días agitados, la inspiración que despierta mis mejores versos y el motivo por el cual hoy quiero caminar con pasos firmes hacia el futuro. No busco una historia perfecta ni libre de tormentas, sino la dicha incomparable de tomar tu mano en cada estación, cuidarte, celebrarte y elegirte cada mañana.
+            </p>
+        </div>
+
+        <!-- Frase Poética Destacada (Clímax Romántico) -->
+        <div class="relative my-7 py-5 px-6 sm:px-10 rounded-2xl bg-gradient-to-r from-crema via-rosaEmpolvado/25 to-crema border-y border-dorado/60 max-w-xl mx-auto">
+            <span class="block text-dorado text-lg mb-1">❦</span>
+            <p class="font-serifPoema text-2xl sm:text-3xl italic font-semibold text-borgoñaClaro leading-snug">
+                “¿Quieres ser la perfección de mi desastre?”
+            </p>
+        </div>
+
+        <!-- Firma Personalizada al cierre del texto -->
+        <div class="mt-6 mb-9 max-w-xl mx-auto">
+            <p class="font-serifCuerpo italic text-base sm:text-lg text-textoOscuro/85 mb-1">
+                Con cariño, tu fiel amante y trovador,
+            </p>
+            <p class="font-cursiva text-3xl sm:text-4xl text-borgoña tracking-wide">
+                Álvaro Giménez
+            </p>
+        </div>
+
+        <!-- La Gran Pregunta Formal -->
+        <div class="my-8 py-6 px-5 rounded-2xl bg-crema border-2 border-doradoClaro/80 shadow-inner relative overflow-hidden">
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <span class="h-[1px] w-10 bg-dorado/60"></span>
+                <span class="text-xs uppercase tracking-[0.25em] text-dorado font-semibold">Mi mayor deseo</span>
+                <span class="h-[1px] w-10 bg-dorado/60"></span>
+            </div>
+            <h2 class="font-serifTitulo text-2xl sm:text-4xl md:text-[2.6rem] font-bold text-borgoña italic">
+                ¿Quieres ser mi novia?
+            </h2>
+        </div>
+
+        <!-- Mensaje dinámico sutil cuando intenta presionar "No" -->
+        <p id="persuasionHint" class="min-h-[1.75rem] text-sm sm:text-base itali
